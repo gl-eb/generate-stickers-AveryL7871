@@ -272,6 +272,12 @@ def main(args=None) -> None:
 
     ### Customise printable layout ########################################
 
+    # Repeat the final names before adding the skipped positions on the sheet.
+    if args.repeat_each:
+        names_list = [name for name in names_list for _ in range(args.repeat_each)]
+    elif args.repeat_list:
+        names_list *= args.repeat_list
+
     # Set number of skipped stickers depending on combination of arguments
     if args.skip is None:
         if args.interactive:
@@ -465,6 +471,19 @@ def parse_args(args=None) -> argparse.ArgumentParser.parse_args:
         help="interactively add suffixes to sample names",
         action="store_true",
     )
+    repeat = parser.add_mutually_exclusive_group()
+    repeat.add_argument(
+        "--repeat-each",
+        type=int,
+        metavar="N",
+        help="print N consecutive copies of each name",
+    )
+    repeat.add_argument(
+        "--repeat-list",
+        type=int,
+        metavar="N",
+        help="print N copies of the complete list in input order",
+    )
     parser.add_argument(
         "-s",
         "--skip",
@@ -482,7 +501,11 @@ def parse_args(args=None) -> argparse.ArgumentParser.parse_args:
         "-n,", "--no-open", help="do not open resulting PDF", action="store_true"
     )
 
-    return parser.parse_args(args)
+    options = parser.parse_args(args)
+    for count in (options.repeat_each, options.repeat_list):
+        if count is not None and count < 1:
+            parser.error("the number of copies must be at least 1")
+    return options
 
 
 def _return_sticker(x: int, names_list: list, str_date: str) -> str:

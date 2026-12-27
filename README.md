@@ -122,9 +122,20 @@ generate-labels -f <path/to/input_file> -a
 
 ### Command-Line Options
 
+By default, each name is printed once. Choose one of these options to print
+multiple copies without adding interactive prompts. For a file containing
+`A`, `B` and `C` on separate lines:
+
+- `--repeat-each 3` prints `A A A B B B C C C`.
+- `--repeat-list 3` prints `A B C A B C A B C`.
+
+The count includes the first copy and must be positive. Repetition applies
+after adding suffixes. The `--skip` setting applies once at the start.
+
 ```
 > generate-labels -h
-usage: generate-labels.py [-h] [-i] [-f FILE] [-o FILE] [-a] [-s INT] [-d STR]
+usage: generate-labels.py [-h] [-i] [-f FILE] [-o FILE] [-a]
+                          [--repeat-each N | --repeat-list N] [-s INT] [-d STR] [-n,]
 
 options:
   -h, --help            show this help message and exit
@@ -134,6 +145,8 @@ options:
   -o FILE, --output-file FILE
                         name of or path to the output file (default: same as input file)
   -a, --add-suffixes    interactively add suffixes to sample names
+  --repeat-each N       print N consecutive copies of each name
+  --repeat-list N       print N copies of the complete list in input order
   -s INT, --skip INT    number of stickers to skip (default: 0)
   -d STR, --date STR    "today", "none", or a custom date string(default: "today")
   -n,, --no-open        do not open resulting PDF
